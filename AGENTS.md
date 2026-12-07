@@ -26,7 +26,7 @@ If other instruction files exist (Copilot, IDE rules, contributor docs) and conf
 ## Project basics
 
 - Primary language: Python
-- Use Python 3.8.10, as pinned in `pyproject.toml`.
+- Use Python 3.12.16 or later in the 3.12 series, as specified in `pyproject.toml`.
 - Dependency / execution tool: `uv`
 - Project-root is the directory containing this file (and `.git/`, and `.gitignore`).
 
@@ -46,7 +46,7 @@ If other instruction files exist (Copilot, IDE rules, contributor docs) and conf
 
 ### Type hints and imports
 
-- Use Python 3.8-compatible annotations for functions and important variables. Use `typing.List`, `typing.Dict`, and `typing.Optional` when needed.
+- Use Python 3.12 annotations for functions and important variables, such as `list[str]`, `dict[str, int]`, and `str | None`.
 
 ### Script structure
 
