@@ -22,7 +22,7 @@ cp -n example.env ../.env
 uv run ./manage.py check
 ```
 
-`uv` sets up the interpreter and installs the locked packages. The copy command creates a local settings file one directory above the checkout and preserves an existing file. Django reads that file on startup. Edit it to change the title length, log level, or other settings.
+`uv` sets up Python 3.12 (3.12.16 or later in that series) and installs the locked packages, including Django 5.2 LTS. The copy command creates a local settings file one directory above the checkout and preserves an existing file. Django reads that file on startup. Edit it to change the title length, log level, or other settings.
 
 ## Usage
 
@@ -45,8 +45,4 @@ Run `uv run ./run_tests.py` from the checkout. To select one test, pass a Django
 - **Django** handles routing, redirects, and tests. See [the URL definitions](config/urls.py), [views](aeon_massager_app/views.py), and [tests](aeon_massager_app/tests.py).
 - **python-dotenv** reads the settings file before Django accesses its values. It replaces the shell-format loader in the [legacy requirements](config/requirements.pip). See [settings.py](config/settings.py).
 
-`uv.lock` lists `asgiref`, `pytz`, and `sqlparse` as Django dependencies. The initial conversion pins them directly with `==` to reproduce the existing environment. All environments include `certifi`, a CA certificate bundle found in the production package list. Its use by this app is unconfirmed. The `local` and `staging` groups need no additional packages to run the tests. The legacy requirements mention two database drivers in comments. The app has no configured database.
-
-**TODO after sustained use**
-
-Review whether production needs `certifi`. Then reduce the main dependency list to the packages the application directly needs and use `package~=1.2.0`-style constraints for those packages. Keep the exact resolved versions in `uv.lock` and check each dependency group separately.
+`uv.lock` records the exact versions of Django's dependencies, including `asgiref`, `sqlparse`, and `tzdata` on Windows. All environments still include `certifi`, a CA certificate bundle carried over from the previous installation. Confirm whether production uses it before removing it. The app has no configured database. The tests need no additional packages.
