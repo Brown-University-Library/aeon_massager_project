@@ -1,0 +1,19 @@
+[project]
+name = "aeon-massager"
+version = "0.0.0"
+description = "Shortens long item titles before redirecting catalog requests to Aeon."
+readme = "README.md"
+requires-python = "==3.8.10"
+dependencies = [
+    "asgiref==3.4.1",
+    "certifi==2026.10.23",
+    "Django==3.2.5",
+    "python-dotenv==1.0.1",
+    "pytz==2021.1",
+    "sqlparse==0.4.1",
+]
+
+[dependency-groups]
+local = []
+staging = []
+prod = []
