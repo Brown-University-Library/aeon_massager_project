@@ -1,11 +1,17 @@
-import json, os, pprint
-
+import json
+import os
+import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
 
-## project settings -----------------------------
+## standard django settings ----------------------
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+if sys.argv[1:2] == ['test']:
+    load_dotenv(BASE_DIR / 'example.env', override=True, interpolate=False)
+else:
+    load_dotenv(BASE_DIR.parent / '.env', override=True, interpolate=False)
 
 SECRET_KEY = os.environ['AEON_MASSAGER__SECRET_KEY']
 
@@ -120,7 +126,7 @@ LOGGING = {
     }
 }
 
-## app settings -----------------------------
+## application settings --------------------------
 
 TRUNCATE_LENGTH = int( os.environ['AEON_MASSAGER__TRUNCATE_LENGTH'] )
 
