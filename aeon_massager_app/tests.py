@@ -1,19 +1,33 @@
-import logging
+from urllib.parse import parse_qs, urlsplit
 
-# from django.test import TestCase
-from django.test import SimpleTestCase as TestCase    ## TestCase requires db, this doesn't
-
-
-log = logging.getLogger(__name__)
+from django.test import SimpleTestCase, override_settings
 
 
-class Url_Test( TestCase ):
+class Url_Test(SimpleTestCase):
     """ Checks redirect output. """
+
+    @override_settings(TRUNCATE_LENGTH=12)
+    def test_long_title_preserves_repeated_fields(self) -> None:
+        """
+        Checks that shortening a title preserves both values of a repeated catalog field.
+        """
+        response = self.client.get('/handler/', {'ItemTitle': 'A very long title', 'Author': ['Lee', 'Díaz & Li']})
+        self.assertEqual(response.status_code, 302)
+        query = parse_qs(urlsplit(response.headers['Location']).query)
+        self.assertEqual(query, {'ItemTitle': ['A very lo...'], 'Author': ['Lee', 'Díaz & Li']})
+
+    @override_settings(DEBUG=False)
+    def test_error_check_returns_404(self) -> None:
+        """
+        Checks that the error-check view returns its 404 page when debugging is off.
+        """
+        response = self.client.get('/error_check/')
+        self.assertContains(response, '<div>404 / Not Found</div>', status_code=404)
 
     def test_redirect(self):
         """ Checks that redirect is returned. """
         response = self.client.get( '/handler/', {'ItemTitle': 'some title' } )  # project root part of url is assumed
-        self.assertEqual( 302, response.status_code )  # permanent redirect
+        self.assertEqual(302, response.status_code)
         self.assertEqual( 'https://jcbl.aeon.atlas-sys.com/aeon.dll?ItemTitle=some+title', response.headers['Location'] )
 
     def test_colon(self):
